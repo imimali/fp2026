@@ -1,6 +1,6 @@
 import datetime
 
-from domain import Cat, Food, Preference
+from seminar7.domain import Cat, Food, Preference
 from seminar7.domain import Cat, Food, BaseEntity
 
 
@@ -24,6 +24,9 @@ class BaseRepository:
         if elem.get_id() in self.__elements:
             raise IDAlreadyExistsError(f"ID {elem.get_id()} already exists")
         self.__elements[elem.get_id()] = elem
+
+    def clear(self):
+        self.__elements = {}
 
     def find_by_id(self, entity_id):
         for entity in self.get_all():
@@ -62,6 +65,10 @@ class BaseFileRepository(BaseRepository):
             for entity in self.get_all():
                 entity_line = entity.to_line()
                 file.write(entity_line)
+
+    def clear(self):
+        super().clear()
+        self.__write_to_file()
 
     def add(self, elem):
         super().add(elem)
