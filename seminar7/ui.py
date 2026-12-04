@@ -16,6 +16,7 @@ class UI:
         print("3.c - See all cats")
         print("3.f - See all foods")
         print("3.p - See all preferences")
+        print("4.p - Cat preference statistics")
         print("0 - exit")
 
     def read_valid_int(self, message: str = "Enter value: "):
@@ -53,6 +54,13 @@ class UI:
         most_preferred = self.__preference_service.get_most_preferred_food()
         print("Most preferred food is", most_preferred)
 
+    def cat_preference_statistics(self):
+        stats = self.__preference_service.cat_preference_statistics()
+        for preference in stats:
+            print(preference)
+
+
+
     def run(self):
         while True:
             self.print_menu()
@@ -78,6 +86,8 @@ class UI:
                 case "3.p":
                     for preference in self.__preference_service.get_all():
                         print(preference)
+                case "4.p":
+                    self.cat_preference_statistics()
                 case "0":
                     print("Bye")
                     break
